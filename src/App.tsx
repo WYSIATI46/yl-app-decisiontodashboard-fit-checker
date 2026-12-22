@@ -182,7 +182,7 @@ export default function App() {
                 </div>
                 <h3 className="font-display text-3xl mb-3">Quick Check</h3>
                 <p className="text-text-ink/70 leading-relaxed mb-6">
-                  Describe what the dashboard shows in a few sentences. Our AI will automatically extract the missing decision requirements.
+                  Describe what the dashboard shows in a few sentences. When requested, AI will suggest missing decision requirements. Do not include confidential or identifying details.
                 </p>
                 <span className="text-sm font-semibold uppercase tracking-wider text-accent-orange flex items-center gap-1">
                   Speed Focused <ArrowRight className="w-4 h-4" />
@@ -304,7 +304,7 @@ export default function App() {
             >
               <div className="bg-white rounded-[40px] p-8 sm:p-12 shadow-sm border border-text-ink/5 mb-12">
                 <div className="mb-12 border-b border-text-ink/10 pb-12">
-                  <h3 className="text-sm font-bold uppercase tracking-widest text-text-ink/40 mb-6">Decision Fit Score</h3>
+                  <h3 className="text-sm font-bold uppercase tracking-widest text-text-ink/40 mb-6">Illustrative Decision Fit Score</h3><p className="text-sm text-text-ink/60 mb-4">AI-generated rubric estimate, not a validated measurement.</p>
                   <div className="flex items-end gap-6 mb-8">
                     <div className="text-8xl sm:text-[120px] leading-none font-display font-bold tracking-tighter">
                       {analysis.score}<span className="text-4xl text-text-ink/30">%</span>
