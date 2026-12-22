@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { extractDiagnosticFromProse, generateAnalysisFromAnswers } from './lib/gemini';
+import { extractDiagnosticFromProse, generateAnalysisFromAnswers } from './lib/ai';
 import { ArrowRight, FileText, Activity, AlertCircle, CheckCircle2, Navigation, FileSignature, RefreshCcw } from 'lucide-react';
 
 type Mode = 'intro' | 'method-select' | 'quick-check' | 'diagnostic' | 'loading' | 'results';
@@ -74,7 +74,7 @@ export default function App() {
       setMode('results');
     } catch (e) {
       console.error(e);
-      alert('Failed to analyze. Please try again.');
+      alert(e instanceof Error?e.message:'AI analysis unavailable; your inputs are retained.');
       setMode('quick-check');
     }
   };
@@ -94,7 +94,7 @@ export default function App() {
       setMode('results');
     } catch (e) {
       console.error(e);
-      alert('Failed to analyze. Please try again.');
+      alert(e instanceof Error?e.message:'AI analysis unavailable; your inputs are retained.');
       setMode('diagnostic');
     }
   };
@@ -111,7 +111,7 @@ export default function App() {
     if (score <= 25) return "Decorative";
     if (score <= 50) return "Informative";
     if (score <= 75) return "Functional";
-    return "Decision-Ready";
+    return "Decision-Ready (illustrative)";
   };
 
   return (
@@ -341,7 +341,7 @@ export default function App() {
                     <span className="w-1/4">Decorative</span>
                     <span className="w-1/4 text-center">Informative</span>
                     <span className="w-1/4 text-center">Functional</span>
-                    <span className="w-1/4 text-right">Decision-Ready</span>
+                    <span className="w-1/4 text-right">Decision-Ready (illustrative)</span>
                   </div>
                 </div>
 
@@ -427,3 +427,4 @@ export default function App() {
     </div>
   );
 }
+
